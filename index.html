@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, Pearl 💖</title>
+  <style>
+    /* Reset + base */
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    :root{
+      --bg:#07060a;
+      --card:#0f0d12;
+      --accent:#d9b06a;
+      --soft:#bda48a;
+      --muted:#b7a89a;
+    }
+    body{
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(217,176,106,0.06), transparent 8%),
+                  radial-gradient(800px 400px at 90% 80%, rgba(255,255,255,0.02), transparent 6%),
+                  var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    /* Container */
+    .stage{
+      width:100%;
+      max-width:920px;
+      min-height:480px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+      padding:36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:20px;
+      box-sizing:border-box;
+    }
+
+    /* Left decorative area (candles) */
+    .bg-glow{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+    }
+    .candle-glow{
+      position:absolute;
+      width:220px;height:220px;
+      left:8%;
+      top:60%;
+      transform:translateY(-50%);
+      background: radial-gradient(circle at 50% 40%, rgba(217,176,106,0.18), rgba(217,176,106,0.06) 30%, transparent 45%);
+      filter: blur(28px);
+      opacity:0.9;
+    }
+    .candle-glow:nth-child(2){
+      left:auto; right:8%;
+      top:30%;
+      width:160px;height:160px;
+      transform:translateY(-50%);
+      background: radial-gradient(circle at 50% 40%, rgba(217,176,106,0.12), transparent 35%);
+    }
+
+    /* Floating hearts */
+    .hearts{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+    .heart{
+      position:absolute;
+      width:18px;height:18px;
+      background:linear-gradient(180deg, #ffb6c1, #ff7fa6);
+      transform:rotate(-45deg);
+      border-radius:4px;
+      opacity:0.9;
+      box-shadow:0 4px 18px rgba(255,100,150,0.12);
+      animation:floatUp linear infinite;
+      will-change:transform,opacity;
+    }
+    .heart:before, .heart:after{
+      content:"";
+      position:absolute;
+      width:18px;height:18px;
+      background:inherit;
+      border-radius:50%;
+      top:-9px;
+      left:0;
+    }
+    .heart:after{left:9px; top:0; transform:rotate(90deg);}
+
+    @keyframes floatUp {
+      0%{ transform: translateY(0) scale(0.85) rotate(-20deg); opacity:0; }
+      10%{ opacity:1; }
+      50%{ transform: translateY(-40vh) scale(1) rotate(10deg); opacity:0.95; }
+      100%{ transform: translateY(-80vh) scale(0.8) rotate(25deg); opacity:0; }
+    }
+
+    /* Content */
+    .content{
+      z-index:3;
+      text-align:center;
+      padding:28px;
+      width:100%;
+      box-sizing:border-box;
+    }
+    h1{
+      margin:0 0 12px 0;
+      font-size: clamp(20px, 4.4vw, 44px);
+      letter-spacing:0.6px;
+      color:var(--soft);
+    }
+    .sub{
+      color:var(--muted);
+      font-size: clamp(14px, 2.2vw, 18px);
+      margin-bottom:18px;
+    }
+
+    /* Typing box */
+    .message{
+      display:inline-block;
+      max-width:820px;
+      padding:22px 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.01);
+      font-size:clamp(15px, 2.4vw, 18px);
+      line-height:1.5;
+      color:#efece6;
+      min-height:86px;
+      position:relative;
+    }
+    .cursor{
+      display:inline-block;
+      width:3px;
+      background:var(--accent);
+      margin-left:6px;
+      animation:blink 1s steps(2) infinite;
+      vertical-align:middle;
+      height:1.2em;
+    }
+    @keyframes blink{50%{opacity:0}}
+
+    /* Tap-to-play button */
+    .play-btn{
+      position:fixed;
+      z-index:6;
+      bottom:28px;
+      right:28px;
+      background:linear-gradient(180deg, rgba(217,176,106,1), rgba(217,150,70,1));
+      color:#100b05;
+      padding:12px 16px;
+      border-radius:999px;
+      font-weight:600;
+      box-shadow:0 10px 30px rgba(217,176,106,0.15);
+      display:flex;
+      gap:10px;
+      align-items:center;
+      cursor:pointer;
+      transform:translateY(0);
+      transition:transform .25s ease, opacity .25s ease;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+    .play-btn.hidden{ opacity:0; transform:translateY(8px); pointer-events:none; }
+
+    /* Small ornamental text */
+    .footer-note{
+      margin-top:12px;
+      font-size:13px;
+      color:rgba(255,255,255,0.25);
+    }
+
+    /* Responsive */
+    @media (max-width:720px){
+      .stage{ padding:20px; min-height:520px; border-radius:12px; }
+      .candle-glow{ display:none; }
+      .play-btn{ bottom:18px; right:18px; padding:10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" role="main" aria-labelledby="title">
+    <div class="bg-glow" aria-hidden="true">
+      <div class="candle-glow"></div>
+      <div class="candle-glow"></div>
+    </div>
+
+    <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+    <div class="content">
+      <h1 id="title">Happy Birthday, Pearl 💖</h1>
+      <div class="sub">A small code-made moment — made by me, just for you.</div>
+
+      <div class="message" aria-live="polite" id="messageBox"></div>
+      <div class="footer-note">Tap the button to play "Healer" softly in the background.</div>
+    </div>
+  </div>
+
+  <div class="play-btn" id="playBtn" aria-hidden="false">
+    <span style="font-size:18px;">💫</span>
+    <span>Tap to play our song</span>
+  </div>
+
+  <!-- YouTube Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    /* ---------- CONFIG ---------- */
+    const YOUTUBE_VIDEO_ID = 'pJ7EaG0nCrY'; // Official audio used (change if you want another upload). Source: YouTube. :contentReference[oaicite:1]{index=1}
+    const START_VOLUME = 24; // 0-100 (soft)
+    const LINES = [
+      "You walked into my life so quietly, yet you took over my heart so loudly.",
+      "You're my calm, my muse, my Pearl.",
+      "Happy birthday, my woman."
+    ];
+    /* ---------- END CONFIG ---------- */
+
+    // Create hearts
+    (function createHearts(){
+      const container = document.getElementById('hearts');
+      const count = 14;
+      for(let i=0;i<count;i++){
+        const h = document.createElement('div');
+        h.className = 'heart';
+        const left = Math.random()*100;
+        const delay = Math.random()*10;
+        const dur = 8 + Math.random()*10;
+        const size = 12 + Math.random()*26;
+        h.style.left = `${left}%`;
+        h.style.bottom = `${-10 - Math.random()*5}vh`;
+        h.style.width = `${size}px`;
+        h.style.height = `${size}px`;
+        h.style.opacity = 0;
+        h.style.animationDelay = `${delay}s`;
+        h.style.animationDuration = `${dur}s`;
+        container.appendChild(h);
+      }
+    })();
+
+    // Typing effect: types each line, then jumps to next
+    (function typeLines(){
+      const box = document.getElementById('messageBox');
+      let lineIndex = 0;
+      let charIndex = 0;
+      let typingSpeed = 28; // ms per char
+      let linePause = 800; // pause between lines
+
+      function typeChar(){
+        if(lineIndex >= LINES.length) return;
+        const current = LINES[lineIndex];
+        charIndex++;
+        box.innerHTML = escapeHtml(current.slice(0,charIndex)) + '<span class="cursor"></span>';
+        if(charIndex < current.length){
+          setTimeout(typeChar, typingSpeed);
+        } else {
+          // finish this line, then pause and continue to next line on same box (newline)
+          lineIndex++;
+          charIndex=0;
+          if(lineIndex < LINES.length){
+            setTimeout(()=>{
+              // add newline and continue typing next
+              box.innerHTML = escapeHtml(current) + '<br><br><span class="cursor"></span>';
+              setTimeout(typeChar, 400);
+            }, linePause);
+          } else {
+            // Done. Remove cursor after short pause
+            setTimeout(()=>{ box.innerHTML = escapeHtml(current) + '<br><br>'; }, 700);
+          }
+        }
+      }
+      // small escape helper
+      function escapeHtml(s){ return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+      setTimeout(typeChar, 900); // initial delay for dramatic entrance
+    })();
+
+    // YouTube player setup + play button handling
+    let player;
+    let playBtn = document.getElementById('playBtn');
+    let hasUserStarted = false;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('ytplayer', {
+        height: '0', width: '0',
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: {
+          'autoplay': 0,
+          'controls': 0,
+          'rel': 0,
+          'showinfo': 0,
+          'modestbranding': 1,
+          'playsinline': 1,
+          'disablekb': 1
+        },
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange
+        }
+      });
+    }
+
+    function onPlayerReady(e){
+      // set soft volume
+      try { player.setVolume(START_VOLUME); } catch (err) {}
+      // create a hidden iframe container if not created (YT API will create it)
+    }
+
+    function onPlayerStateChange(e){
+      // when playing, hide the play button gracefully
+      if(e.data === YT.PlayerState.PLAYING){
+        playBtn.classList.add('hidden');
+      }
+    }
+
+    // click to start music (also marks user interaction so mobile allows audio)
+    playBtn.addEventListener('click', async function(){
+      if(!player){ // player may not be ready yet
+        // create temporary iframe if the API hasn't initialized (rare)
+        // but default API will call onYouTubeIframeAPIReady soon.
+      }
+      try {
+        // first, unmute and play
+        player.playVideo();
+        player.setVolume(START_VOLUME);
+      } catch(err){
+        console.warn('YT player not ready yet — trying fallback: create iframe and play via playVideo after init.');
+      }
+      hasUserStarted = true;
+      // gracefully fade out button label
+      setTimeout(()=> playBtn.classList.add('hidden'), 600);
+    });
+
+    // Fallback to create a minimal YT iframe if API doesn't initialize fast enough
+    (function createInvisibleYTContainer(){
+      const s = document.createElement('div');
+      s.id = 'ytplayer';
+      s.style.position = 'absolute';
+      s.style.left = '-9999px';
+      s.style.top = '-9999px';
+      document.body.appendChild(s);
+    })();
+
+    // Small accessibility: let first tap on page also trigger play-btn reveal
+    window.addEventListener('load', ()=> {
+      // show button with slight entrance
+      setTimeout(()=> {
+        playBtn.style.opacity = 1;
+        playBtn.style.transform = 'translateY(0)';
+      }, 700);
+    });
+
+    // End of script
+  </script>
+</body>
+</html>
